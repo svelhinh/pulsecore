@@ -3,7 +3,7 @@
     "name": "PlayerInputActions",
     "maps": [
         {
-            "name": "Gameplay",
+            "name": "Player",
             "id": "069f727f-ff77-42ef-922c-8f43605ba897",
             "actions": [
                 {
