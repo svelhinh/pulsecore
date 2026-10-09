@@ -1,0 +1,36 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PlayerFire : MonoBehaviour
+{
+    [SerializeField] private GameObject bulletPrefab;
+    [SerializeField] private Transform bulletSpawnPoint;
+    [SerializeField] private float _fireRate = 0.25f;
+    [SerializeField] private float _bulletSpeed = 10f;
+
+    private bool _isFiring = false;
+    private float _timeSinceLastFire = 0f;
+
+    private void OnFire(InputValue value)
+    {
+        if (value.isPressed)
+            _isFiring = true;
+        else
+            _isFiring = false;
+    }
+
+    private void Update()
+    {
+        if (_isFiring)
+        {
+            _timeSinceLastFire += Time.deltaTime;
+            if (_timeSinceLastFire >= _fireRate)
+            {
+                _timeSinceLastFire = 0f;
+                var bullet = Instantiate(bulletPrefab, bulletSpawnPoint.position, bulletSpawnPoint.rotation);
+                var rb = bullet.GetComponent<Rigidbody>();
+                rb.linearVelocity = bulletSpawnPoint.up * _bulletSpeed;
+            }
+        }
+    }
+}
