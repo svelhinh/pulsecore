@@ -13,9 +13,9 @@ public class PlayerMovement : MonoBehaviour
         _rb = GetComponent<Rigidbody>();
     }
 
-    public void OnMovement(InputAction.CallbackContext ctx)
+    private void OnMove(InputValue value)
     {
-        _moveInput = ctx.ReadValue<Vector2>();
+        _moveInput = value.Get<Vector2>();
     }
 
     private void FixedUpdate()
