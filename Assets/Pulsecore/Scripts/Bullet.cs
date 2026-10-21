@@ -13,7 +13,8 @@ public class Bullet : MonoBehaviour
     {
         if (!other.gameObject.CompareTag("Player"))
         {
-            if (other.gameObject.TryGetComponent<Health>(out var health))
+            Health health = other.gameObject.GetComponentInParent<Health>();
+            if (health != null)
                 health.TakeDamage(_damage);
 
             Destroy(gameObject);
