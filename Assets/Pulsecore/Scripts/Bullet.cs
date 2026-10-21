@@ -1,8 +1,10 @@
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody))]
 public class Bullet : MonoBehaviour
 {
     [SerializeField] private int _damage = 10;
+    [SerializeField] private string _ignoreTag = "Player";
 
     void Start()
     {
@@ -11,13 +13,18 @@ public class Bullet : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (!other.gameObject.CompareTag("Player"))
-        {
-            Health health = other.gameObject.GetComponentInParent<Health>();
-            if (health != null)
-                health.TakeDamage(_damage);
+        Health health = other.GetComponentInParent<Health>();
 
-            Destroy(gameObject);
-        }
+        GameObject target = health != null
+            ? health.gameObject
+            : other.gameObject;
+
+        if (target.CompareTag(_ignoreTag))
+            return;
+
+        if (health != null)
+            health.TakeDamage(_damage);
+
+        Destroy(gameObject);
     }
 }
