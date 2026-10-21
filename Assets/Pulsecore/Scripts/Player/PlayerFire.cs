@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 public class PlayerFire : MonoBehaviour
 {
     [SerializeField] private GameObject bulletPrefab;
-    [SerializeField] private Transform bulletSpawnPoint;
+    [SerializeField] private Transform firePoint;
     [SerializeField] private float _fireRate = 0.25f;
     [SerializeField] private float _bulletSpeed = 10f;
 
@@ -27,9 +27,9 @@ public class PlayerFire : MonoBehaviour
             if (_timeSinceLastFire >= _fireRate)
             {
                 _timeSinceLastFire = 0f;
-                var bullet = Instantiate(bulletPrefab, bulletSpawnPoint.position, bulletSpawnPoint.rotation);
+                var bullet = Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
                 var rb = bullet.GetComponent<Rigidbody>();
-                rb.linearVelocity = bulletSpawnPoint.up * _bulletSpeed;
+                rb.linearVelocity = firePoint.up * _bulletSpeed;
             }
         }
     }

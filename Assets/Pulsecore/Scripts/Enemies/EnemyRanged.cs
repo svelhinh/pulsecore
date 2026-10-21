@@ -2,16 +2,24 @@ using UnityEngine;
 using UnityEngine.AI;
 
 [RequireComponent(typeof(NavMeshAgent))]
+[RequireComponent(typeof(Health))]
 public class EnemyRanged : MonoBehaviour
 {
+    [Header("Target")]
     [SerializeField] private Transform _target;
 
+    [Header("Movement")]
     [SerializeField] private float _preferredDistance = 7f;
     [SerializeField] private float _minimumDistance = 4f;
     [SerializeField] private float _rotationSpeed = 360f;
 
+    [Header("Attack")]
     [SerializeField] private float _attackCooldown = 1f;
-    [SerializeField] private int _attackDamage = 10;
+
+    [Header("Bullet")]
+    [SerializeField] private GameObject bulletPrefab;
+    [SerializeField] private Transform firePoint;
+    [SerializeField] private float _bulletSpeed = 10f;
 
     private NavMeshAgent _agent;
 
@@ -85,9 +93,9 @@ public class EnemyRanged : MonoBehaviour
     {
         if (Time.time >= _nextAttackTime)
         {
-            Health health = _target.GetComponentInParent<Health>();
-            if (health != null)
-                health.TakeDamage(_attackDamage);
+            var bullet = Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
+            var rb = bullet.GetComponent<Rigidbody>();
+            rb.linearVelocity = firePoint.up * _bulletSpeed;
 
             _nextAttackTime = Time.time + _attackCooldown;
         }

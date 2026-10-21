@@ -372,7 +372,7 @@ GameObject:
   m_Component:
   - component: {fileID: 522880693}
   m_Layer: 0
-  m_Name: BulletSpawnPoint
+  m_Name: FirePoint
   m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -386,8 +386,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 522880692}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.70710677, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0, z: 0.25}
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: -0.00000029802322, y: -0.00000018943759, z: 0.25000054}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -407,7 +407,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 56596164326438119, guid: ca08a41ba9de49c4e9c039abb587bcc9, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6610806573334197202, guid: ca08a41ba9de49c4e9c039abb587bcc9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -933,8 +933,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66da718630dccda4fbc70b084c471997, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFire
-  bulletPrefab: {fileID: 6739915639490622772, guid: 780092944cb7f6d418aa813183da20da, type: 3}
-  bulletSpawnPoint: {fileID: 522880693}
+  bulletPrefab: {fileID: 9105743842220281577, guid: 5495a40adb9b6da48bbc25faf2b4e6d8, type: 3}
+  firePoint: {fileID: 522880693}
   _fireRate: 0.25
   _bulletSpeed: 10
 --- !u!114 &1022357195
@@ -1742,6 +1742,10 @@ PrefabInstance:
     - target: {fileID: 2722632831682695619, guid: b56cc042d63c35843a486822bf1068a1, type: 3}
       propertyPath: m_Name
       value: EnemyRanged
+      objectReference: {fileID: 0}
+    - target: {fileID: 3809960762243794551, guid: b56cc042d63c35843a486822bf1068a1, type: 3}
+      propertyPath: m_Name
+      value: FirePoint
       objectReference: {fileID: 0}
     - target: {fileID: 6715079354209955993, guid: b56cc042d63c35843a486822bf1068a1, type: 3}
       propertyPath: _target
