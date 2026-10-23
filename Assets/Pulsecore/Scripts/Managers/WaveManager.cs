@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Collections;
 using UnityEngine;
+using System;
 
 public class WaveManager : MonoBehaviour
 {
@@ -15,6 +16,8 @@ public class WaveManager : MonoBehaviour
     [Header("Wave")]
     [SerializeField] int _totalWaves = 3;
     [SerializeField] float _timeBetweenWaves = 3f;
+
+    public event Action OnAllWavesCompleted;
 
     private List<Enemy> _activeEnemies = new List<Enemy>();
 
@@ -74,6 +77,7 @@ public class WaveManager : MonoBehaviour
             else
             {
                 Debug.Log("All waves completed");
+                OnAllWavesCompleted?.Invoke();
             }
         }
     }
