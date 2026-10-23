@@ -1,60 +1,34 @@
 using UnityEngine;
-using UnityEngine.AI;
 
-[RequireComponent(typeof(NavMeshAgent))]
-public class EnemyMelee : MonoBehaviour
+public class EnemyMelee : Enemy
 {
-    [SerializeField] private Transform _target;
-
+    [Header("Attack")]
     [SerializeField] private float _attackRange = 1.75f;
-    [SerializeField] private float _attackCooldown = 1f;
     [SerializeField] private int _attackDamage = 10;
 
-    private NavMeshAgent _agent;
 
-    private float _nextAttackTime;
-
-    private Health _health;
-
-    private void Awake()
+    protected override void UpdateBehaviour()
     {
-        _agent = GetComponent<NavMeshAgent>();
-        _health = GetComponent<Health>();
-    }
-
-    private void Update()
-    {
-        if (_health.IsDead)
+        if (Target != null)
         {
-            OnDie();
-            return;
-        }
-
-        if (_target != null)
-        {
-            if (Vector3.Distance(transform.position, _target.position) <= _attackRange)
+            if (Vector3.Distance(transform.position, Target.position) <= _attackRange)
             {
-                _agent.isStopped = true;
+                agent.isStopped = true;
 
-                if (Time.time >= _nextAttackTime)
+                if (Time.time >= nextAttackTime)
                 {
-                    Health health = _target.GetComponentInParent<Health>();
+                    Health health = Target.GetComponentInParent<Health>();
                     if (health != null)
                         health.TakeDamage(_attackDamage);
 
-                    _nextAttackTime = Time.time + _attackCooldown;
+                    nextAttackTime = Time.time + attackCooldown;
                 }
             }
             else
             {
-                _agent.isStopped = false;
-                _agent.SetDestination(_target.position);
+                agent.isStopped = false;
+                agent.SetDestination(Target.position);
             }
         }
-    }
-
-    private void OnDie()
-    {
-        Destroy(gameObject);
     }
 }

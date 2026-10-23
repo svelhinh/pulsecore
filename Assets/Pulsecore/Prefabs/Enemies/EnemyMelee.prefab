@@ -86,6 +86,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMelee
   _target: {fileID: 0}
+  attackCooldown: 1
   _attackRange: 1.75
-  _attackCooldown: 1
   _attackDamage: 10

@@ -1,0 +1,49 @@
+using System;
+using UnityEngine;
+using UnityEngine.AI;
+
+[RequireComponent(typeof(NavMeshAgent))]
+[RequireComponent(typeof(Health))]
+public abstract class Enemy : MonoBehaviour
+{
+    [Header("Target")]
+    [SerializeField] private Transform _target;
+
+    public Transform Target { get => _target; set => _target = value; }
+
+    [Header("Attack")]
+    [SerializeField] protected float attackCooldown = 1f;
+
+    public event Action<Enemy> OnDieEvent;
+
+    protected NavMeshAgent agent;
+
+    protected float nextAttackTime;
+
+    protected Health health;
+
+    protected virtual void Awake()
+    {
+        agent = GetComponent<NavMeshAgent>();
+        health = GetComponent<Health>();
+    }
+
+    private void Update()
+    {
+        if (health.IsDead)
+        {
+            OnDie();
+            return;
+        }
+
+        UpdateBehaviour();
+    }
+
+    protected abstract void UpdateBehaviour();
+
+    protected virtual void OnDie()
+    {
+        OnDieEvent?.Invoke(this);
+        Destroy(gameObject);
+    }
+}

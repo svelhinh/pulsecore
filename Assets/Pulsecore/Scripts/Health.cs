@@ -19,9 +19,18 @@ public class Health : MonoBehaviour
         if (_isDead || amount <= 0)
             return;
 
-        _currentHealth = Mathf.Max(_currentHealth - amount, 0);
+#if DEBUG
+        if (DevMode.Enabled)
+        {
+            if (CompareTag("Player"))
+                return;
 
-        Debug.Log($"{gameObject.name} took {amount} damage. {_currentHealth} health remaining.");
+            if (TryGetComponent<Enemy>(out _))
+                amount = _currentHealth;
+        }
+#endif
+
+        _currentHealth = Mathf.Max(_currentHealth - amount, 0);
 
         if (_currentHealth == 0)
             Die();
