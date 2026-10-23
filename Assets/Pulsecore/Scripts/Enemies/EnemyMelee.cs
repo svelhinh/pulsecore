@@ -7,10 +7,8 @@ public class EnemyMelee : Enemy
     [SerializeField] private int _attackDamage = 10;
 
 
-    protected override void Update()
+    protected override void UpdateBehaviour()
     {
-        base.Update();
-
         if (Target != null)
         {
             if (Vector3.Distance(transform.position, Target.position) <= _attackRange)

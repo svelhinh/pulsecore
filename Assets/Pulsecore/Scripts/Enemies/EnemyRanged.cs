@@ -22,10 +22,8 @@ public class EnemyRanged : Enemy
         agent.updateRotation = false;
     }
 
-    protected override void Update()
+    protected override void UpdateBehaviour()
     {
-        base.Update();
-
         if (Target != null)
         {
             LookAtTarget();

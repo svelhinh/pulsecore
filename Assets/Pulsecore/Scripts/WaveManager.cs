@@ -1,11 +1,14 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class WaveManager : MonoBehaviour
 {
     [SerializeField] Enemy _meleePrefab;
     [SerializeField] Enemy _rangedPrefab;
-    [SerializeField] Transform[] _spawnPoints;
+    [SerializeField] List<Transform> _spawnPoints;
     [SerializeField] Transform _player;
+
+    private List<Enemy> _activeEnemies = new List<Enemy>();
 
 
     private void Start()
@@ -22,5 +25,24 @@ public class WaveManager : MonoBehaviour
         melee.Target = _player;
         melee2.Target = _player;
         ranged.Target = _player;
+
+        _activeEnemies.Add(melee);
+        _activeEnemies.Add(melee2);
+        _activeEnemies.Add(ranged);
+
+        foreach (var enemy in _activeEnemies)
+        {
+            enemy.OnDieEvent += OnEnemyDie;
+        }
+    }
+
+    private void OnEnemyDie(Enemy enemy)
+    {
+        _activeEnemies.Remove(enemy);
+
+        if (_activeEnemies.Count == 0)
+        {
+            Debug.Log("Wave completed");
+        }
     }
 }

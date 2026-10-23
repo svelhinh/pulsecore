@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -13,6 +14,8 @@ public abstract class Enemy : MonoBehaviour
     [Header("Attack")]
     [SerializeField] protected float attackCooldown = 1f;
 
+    public event Action<Enemy> OnDieEvent;
+
     protected NavMeshAgent agent;
 
     protected float nextAttackTime;
@@ -25,17 +28,22 @@ public abstract class Enemy : MonoBehaviour
         health = GetComponent<Health>();
     }
 
-    protected virtual void Update()
+    private void Update()
     {
         if (health.IsDead)
         {
             OnDie();
             return;
         }
+
+        UpdateBehaviour();
     }
 
-    protected void OnDie()
+    protected abstract void UpdateBehaviour();
+
+    protected virtual void OnDie()
     {
+        OnDieEvent?.Invoke(this);
         Destroy(gameObject);
     }
 }
