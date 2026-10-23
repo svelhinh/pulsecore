@@ -19,7 +19,7 @@ public class Health : MonoBehaviour
         if (_isDead || amount <= 0)
             return;
 
-#if UNITY_EDITOR || DEBUG
+#if DEBUG
         if (DevMode.Enabled)
         {
             if (CompareTag("Player"))

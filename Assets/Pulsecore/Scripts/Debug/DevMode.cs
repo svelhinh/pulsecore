@@ -10,7 +10,7 @@ public class DevMode : MonoBehaviour
         Enabled = false;
     }
 
-#if UNITY_EDITOR || DEBUG
+#if DEBUG
     private void Update()
     {
         if (Keyboard.current != null &&
