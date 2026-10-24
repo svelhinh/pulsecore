@@ -1,5 +1,7 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public enum GameState
 {
@@ -30,6 +32,8 @@ public class GameManager : MonoBehaviour
     private GameState _currentState = GameState.Playing;
 
     public GameState CurrentState => _currentState;
+
+    public event Action<GameState> OnGameEnded;
 
     private void Awake()
     {
@@ -66,6 +70,8 @@ public class GameManager : MonoBehaviour
         _currentState = state;
 
         _playerInput.DeactivateInput();
+        OnGameEnded?.Invoke(state);
+
         Time.timeScale = 0f;
 
         switch (state)
@@ -77,5 +83,11 @@ public class GameManager : MonoBehaviour
                 Debug.Log("Game Over");
                 break;
         }
+    }
+
+    public void RestartGame()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }

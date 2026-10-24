@@ -2566,6 +2566,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2133126715}
   - component: {fileID: 2133126714}
+  - component: {fileID: 2133126716}
   m_Layer: 5
   m_Name: GameUI
   m_TagString: Untagged
@@ -2646,6 +2647,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2133126716
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2133126713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b6856672387ab84e9ed43c4c21858b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameFlowUI
+  _gameManager: {fileID: 1979894600}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

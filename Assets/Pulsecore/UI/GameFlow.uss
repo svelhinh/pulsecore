@@ -1,0 +1,20 @@
+:root {
+}
+
+.restart-button {
+    font-size: 68px;
+    width: 604px;
+    height: 166px;
+}
+
+.end-game-screen {
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1;
+}
+
+.end-game-title {
+    font-size: 194px;
+    align-items: center;
+    justify-content: center;
+}
