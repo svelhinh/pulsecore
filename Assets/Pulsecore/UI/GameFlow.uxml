@@ -1,0 +1,11 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/Pulsecore/UI/GameFlow.uss?fileID=7433441132597879392&amp;guid=bb19f929bd15dd64d8096151d3ab1339&amp;type=3#GameFlow"/>
+    <ui:VisualElement name="victory-screen" class="end-game-screen" style="display: none;">
+        <ui:Label text="VICTORY !" name="label" class="end-game-title"/>
+        <ui:Button text="RESTART" name="victory-restart" class="restart-button"/>
+    </ui:VisualElement>
+    <ui:VisualElement name="game-over-screen" class="end-game-screen">
+        <ui:Label text="GAME OVER !" name="label" class="end-game-title"/>
+        <ui:Button text="RESTART" name="game-over-restart" class="restart-button"/>
+    </ui:VisualElement>
+</ui:UXML>

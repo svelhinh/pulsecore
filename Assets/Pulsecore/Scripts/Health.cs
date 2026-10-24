@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class Health : MonoBehaviour
@@ -8,6 +9,8 @@ public class Health : MonoBehaviour
     private bool _isDead = false;
 
     public bool IsDead => _isDead;
+
+    public event Action OnDied;
 
     private void Awake()
     {
@@ -40,5 +43,7 @@ public class Health : MonoBehaviour
     {
         Debug.Log($"{gameObject.name} died");
         _isDead = true;
+
+        OnDied?.Invoke();
     }
 }
