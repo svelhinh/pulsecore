@@ -21,6 +21,12 @@ public class PlayerFire : MonoBehaviour
 
     private void Update()
     {
+        if (GameManager.Instance.CurrentState != GameState.Playing)
+        {
+            _isFiring = false;
+            return;
+        }
+
         if (_isFiring)
         {
             _timeSinceLastFire += Time.deltaTime;

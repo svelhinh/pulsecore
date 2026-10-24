@@ -28,6 +28,9 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnDash(InputValue value)
     {
+        if (!value.isPressed)
+            return;
+
         if (_currentDashCooldown > 0f)
             return;
 
