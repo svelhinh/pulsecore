@@ -91,5 +91,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMelee
   _target: {fileID: 0}
   attackCooldown: 1
+  _deathEffect: {fileID: 5435845011466110782, guid: 90cd4af4e0859a548bd3e7409e4272dd, type: 3}
   _attackRange: 1.75
   _attackDamage: 10

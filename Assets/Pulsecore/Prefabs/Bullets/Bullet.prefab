@@ -155,3 +155,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 151a3c5bcd469b34ea9bc8052d7813e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
+  _damage: 10
+  _ignoreTag: Player
+  _impactEffect: {fileID: 5435845011466110782, guid: 503074da6e14f5149b8601826b1bc989, type: 3}

@@ -6,6 +6,8 @@ public class Bullet : MonoBehaviour
     [SerializeField] private int _damage = 10;
     [SerializeField] private string _ignoreTag = "Player";
 
+    [SerializeField] private GameObject _impactEffect;
+
     void Start()
     {
         Destroy(gameObject, 1f);
@@ -24,6 +26,12 @@ public class Bullet : MonoBehaviour
 
         if (health != null)
             health.TakeDamage(_damage);
+
+        if (_impactEffect != null && (health == null || !health.IsDead))
+        {
+            var closestPoint = other.ClosestPoint(transform.position);
+            Instantiate(_impactEffect, closestPoint + Vector3.up * 0.2f, Quaternion.identity);
+        }
 
         Destroy(gameObject);
     }
