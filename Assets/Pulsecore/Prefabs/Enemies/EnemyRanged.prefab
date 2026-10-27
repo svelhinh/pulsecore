@@ -39,6 +39,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -4161992321595258486, guid: 97b9dfeeb47ec6f4c860b48b460b9a8b, type: 3}
+      propertyPath: _originalMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: cc37211de6806a84188f8998f1751a57, type: 2}
     - target: {fileID: 653087185238915418, guid: 97b9dfeeb47ec6f4c860b48b460b9a8b, type: 3}
       propertyPath: m_Name
       value: EnemyRanged
@@ -133,10 +137,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyRanged
   _target: {fileID: 0}
+  attackCooldown: 1
   _preferredDistance: 7
   _minimumDistance: 4
   _rotationSpeed: 360
-  _attackCooldown: 1.5
   bulletPrefab: {fileID: 9105743842220281577, guid: 99f50bc1b4df4264cbd25ffc675224b5, type: 3}
   firePoint: {fileID: 615020857194408117}
   _bulletSpeed: 10

@@ -11,6 +11,7 @@ public class Health : MonoBehaviour
     public int MaxHealth => _maxHealth;
 
     public event Action OnHealthChanged;
+    public event Action OnDamaged;
 
     // Death
     private bool _isDead = false;
@@ -44,6 +45,7 @@ public class Health : MonoBehaviour
         if (_currentHealth == 0)
             Die();
 
+        OnDamaged?.Invoke();
         OnHealthChanged?.Invoke();
     }
 
