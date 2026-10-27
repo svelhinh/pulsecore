@@ -1,0 +1,27 @@
+#health-bar {
+    width: 450px;
+    height: 40px;
+}
+
+#health-bar .unity-progress-bar__container {
+    height: 40px;
+    min-height: 40px;
+}
+
+#health-bar .unity-progress-bar__background,
+#health-bar .unity-progress-bar__progress {
+    height: 100%;
+}
+
+#health-bar .unity-progress-bar__background {
+    background-color: rgb(48, 52, 63);
+}
+
+#health-bar .unity-progress-bar__progress {
+    background-color: rgb(229, 72, 77);
+}
+
+.header-label {
+    font-size: 36px;
+    -unity-font-style: bold;
+}
