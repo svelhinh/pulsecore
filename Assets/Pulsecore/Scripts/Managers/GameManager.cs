@@ -1,4 +1,5 @@
 using System;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -88,6 +89,7 @@ public class GameManager : MonoBehaviour
     public void RestartGame()
     {
         Time.timeScale = 1f;
+        CinemachineImpulseManager.Instance.Clear();
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }

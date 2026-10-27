@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -34,12 +35,14 @@ public class DamageFlash : MonoBehaviour
         for (int i = 0; i < _renderers.Length; i++)
             _renderers[i].sharedMaterial = _flashMaterial;
 
-        CancelInvoke(nameof(ResetMaterial));
-        Invoke(nameof(ResetMaterial), _flashDuration);
+        StopAllCoroutines();
+        StartCoroutine(ResetMaterial());
     }
 
-    private void ResetMaterial()
+    private IEnumerator ResetMaterial()
     {
+        yield return new WaitForSecondsRealtime(_flashDuration);
+
         for (int i = 0; i < _renderers.Length; i++)
             _renderers[i].sharedMaterial = _originalMaterials[i];
     }
