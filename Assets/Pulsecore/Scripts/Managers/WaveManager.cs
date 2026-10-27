@@ -17,11 +17,19 @@ public class WaveManager : MonoBehaviour
     [SerializeField] int _totalWaves = 3;
     [SerializeField] float _timeBetweenWaves = 3f;
 
+    // Waves
+    public event Action OnWaveChanged;
     public event Action OnAllWavesCompleted;
-
-    private List<Enemy> _activeEnemies = new List<Enemy>();
-
     private int _currentWave = 0;
+
+    public int CurrentWave => _currentWave;
+    public int TotalWaves => _totalWaves;
+
+    // Enemies
+    private List<Enemy> _activeEnemies = new List<Enemy>();
+    public int ActiveEnemiesCount => _activeEnemies.Count;
+    public event Action OnEnemiesCountChanged;
+
 
     private void Start()
     {
@@ -54,6 +62,8 @@ public class WaveManager : MonoBehaviour
         }
 
         _currentWave++;
+        OnWaveChanged?.Invoke();
+        OnEnemiesCountChanged?.Invoke();
     }
 
     private IEnumerator StartNextWave()
@@ -67,6 +77,7 @@ public class WaveManager : MonoBehaviour
     {
         enemy.OnDieEvent -= OnEnemyDie;
         _activeEnemies.Remove(enemy);
+        OnEnemiesCountChanged?.Invoke();
 
         if (_activeEnemies.Count == 0)
         {

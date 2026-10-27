@@ -3,14 +3,20 @@ using UnityEngine;
 
 public class Health : MonoBehaviour
 {
+    // Health
     [SerializeField] private int _maxHealth = 100;
 
     private int _currentHealth;
+    public int CurrentHealth => _currentHealth;
+    public int MaxHealth => _maxHealth;
+
+    public event Action OnHealthChanged;
+
+    // Death
     private bool _isDead = false;
-
     public bool IsDead => _isDead;
-
     public event Action OnDied;
+
 
     private void Awake()
     {
@@ -37,6 +43,8 @@ public class Health : MonoBehaviour
 
         if (_currentHealth == 0)
             Die();
+
+        OnHealthChanged?.Invoke();
     }
 
     private void Die()

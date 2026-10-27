@@ -609,6 +609,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 929b0045a252d8645813c88af37f6b5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameplayHUD
+  _playerHealth: {fileID: 1022357195}
+  _waveManager: {fileID: 1744729249}
 --- !u!1931382934 &687009348
 PanelRenderer:
   m_ObjectHideFlags: 0
