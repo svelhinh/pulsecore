@@ -1,5 +1,6 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/Pulsecore/UI/GameplayHUD.uss?fileID=7433441132597879392&amp;guid=3a40e2f9eeb33fe4cb5aba12fbb263c6&amp;type=3#GameplayHUD"/>
+    <ui:VisualElement name="damage-vignette" picking-mode="Ignore" style="position: absolute; background-image: url(&quot;project://database/Assets/Pulsecore/UI/Textures/damage-vignette.png?fileID=2800000&amp;guid=e12794762f3e1c5458ee524599c4d3b6&amp;type=3#damage-vignette&quot;); top: 0; left: 0; right: 0; bottom: 0; display: flex; opacity: 0;"/>
     <ui:VisualElement name="header" style="flex-grow: 0; flex-direction: row; justify-content: space-between; height: auto; margin-top: 16px; margin-left: 16px; margin-right: 16px; margin-bottom: 16px;">
         <ui:VisualElement name="health" style="flex-grow: 0; align-items: flex-start;">
             <ui:Label text="HEALTH 100/100" name="health-label" class="header-label" style="font-size: 24px;"/>
