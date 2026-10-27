@@ -2,9 +2,9 @@
 }
 
 .restart-button {
-    font-size: 68px;
-    width: 604px;
-    height: 166px;
+    font-size: 48px;
+    width: 380px;
+    height: 118px;
 }
 
 .end-game-screen {
@@ -14,7 +14,8 @@
 }
 
 .end-game-title {
-    font-size: 194px;
+    font-size: 100px;
     align-items: center;
     justify-content: center;
+    margin-bottom: 32px;
 }
