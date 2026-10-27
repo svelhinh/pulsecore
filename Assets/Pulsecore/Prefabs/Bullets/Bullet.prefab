@@ -158,3 +158,4 @@ MonoBehaviour:
   _damage: 10
   _ignoreTag: Player
   _impactEffect: {fileID: 5435845011466110782, guid: 503074da6e14f5149b8601826b1bc989, type: 3}
+  _hitClip: {fileID: 8300000, guid: 6e25e5ad5b65c9f479aea27049b2ad63, type: 3}

@@ -8,6 +8,9 @@ public class Bullet : MonoBehaviour
 
     [SerializeField] private GameObject _impactEffect;
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip _hitClip;
+
     void Start()
     {
         Destroy(gameObject, 1f);
@@ -26,6 +29,9 @@ public class Bullet : MonoBehaviour
 
         if (health != null)
             health.TakeDamage(_damage);
+
+        if (_hitClip != null && !target.CompareTag("Player") && (health == null || !health.IsDead))
+            AudioSource.PlayClipAtPoint(_hitClip, transform.position, 0.15f);
 
         if (_impactEffect != null && (health == null || !health.IsDead))
         {

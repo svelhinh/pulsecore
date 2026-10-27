@@ -92,5 +92,6 @@ MonoBehaviour:
   _target: {fileID: 0}
   attackCooldown: 1
   _deathEffect: {fileID: 5435845011466110782, guid: 90cd4af4e0859a548bd3e7409e4272dd, type: 3}
+  _deathClip: {fileID: 8300000, guid: d94cdc14a57722d4d859d2e0c15d6ae7, type: 3}
   _attackRange: 1.75
   _attackDamage: 10
