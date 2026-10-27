@@ -19,7 +19,11 @@ public class GameplayHUD : MonoBehaviour
     {
         _panelRenderer = GetComponent<PanelRenderer>();
         _panelRenderer.RegisterUIReloadCallback(OnUIReload);
+    }
 
+    private void Start()
+    {
+        RefreshHealth();
     }
 
     void OnEnable()

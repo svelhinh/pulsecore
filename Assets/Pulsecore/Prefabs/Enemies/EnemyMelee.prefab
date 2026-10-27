@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -4161992321595258486, guid: 97b9dfeeb47ec6f4c860b48b460b9a8b, type: 3}
+      propertyPath: _originalMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: 39d142924c8fb114e9c40ea0fcba8123, type: 2}
     - target: {fileID: 653087185238915418, guid: 97b9dfeeb47ec6f4c860b48b460b9a8b, type: 3}
       propertyPath: m_Name
       value: EnemyMelee
@@ -87,5 +91,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMelee
   _target: {fileID: 0}
   attackCooldown: 1
+  _deathEffect: {fileID: 5435845011466110782, guid: 90cd4af4e0859a548bd3e7409e4272dd, type: 3}
+  _deathClip: {fileID: 8300000, guid: d94cdc14a57722d4d859d2e0c15d6ae7, type: 3}
   _attackRange: 1.75
   _attackDamage: 10

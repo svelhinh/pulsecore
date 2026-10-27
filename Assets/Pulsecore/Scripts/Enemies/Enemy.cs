@@ -14,6 +14,12 @@ public abstract class Enemy : MonoBehaviour
     [Header("Attack")]
     [SerializeField] protected float attackCooldown = 1f;
 
+    [Header("Death")]
+    [SerializeField] protected GameObject _deathEffect;
+
+    [Header("Audio")]
+    [SerializeField] private AudioClip _deathClip;
+
     public event Action<Enemy> OnDieEvent;
 
     protected NavMeshAgent agent;
@@ -44,6 +50,13 @@ public abstract class Enemy : MonoBehaviour
     protected virtual void OnDie()
     {
         OnDieEvent?.Invoke(this);
+
+        if (_deathEffect != null)
+            Instantiate(_deathEffect, transform.position + Vector3.up * 0.2f, Quaternion.identity);
+
+        if (_deathClip != null)
+            AudioSource.PlayClipAtPoint(_deathClip, transform.position, 1f);
+
         Destroy(gameObject);
     }
 }

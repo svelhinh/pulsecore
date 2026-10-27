@@ -14,6 +14,10 @@ public class EnemyRanged : Enemy
     [SerializeField] private Transform firePoint;
     [SerializeField] private float _bulletSpeed = 10f;
 
+    [Header("Audio")]
+    [SerializeField] private AudioSource _audioSource;
+    [SerializeField] private AudioClip _shootClip;
+
 
     protected override void Awake()
     {
@@ -79,6 +83,8 @@ public class EnemyRanged : Enemy
             rb.linearVelocity = firePoint.up * _bulletSpeed;
 
             nextAttackTime = Time.time + attackCooldown;
+
+            _audioSource.PlayOneShot(_shootClip);
         }
     }
 

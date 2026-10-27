@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5937828095602146927}
   - component: {fileID: 8066346465229640530}
   - component: {fileID: 2088278630313470359}
+  - component: {fileID: -4161992321595258486}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Enemy
@@ -70,6 +71,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   _maxHealth: 100
+--- !u!114 &-4161992321595258486
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 653087185238915418}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d45026184ae01764dbfb0813a229a0a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DamageFlash
+  _originalMaterial: {fileID: 2100000, guid: 5afbef1da13244849b1fa6404deda668, type: 2}
+  _flashMaterial: {fileID: 2100000, guid: c4a67a7c5456b4a4ca8074b6881c87ca, type: 2}
+  _flashDuration: 0.1
+  _health: {fileID: 2088278630313470359}
 --- !u!1 &1145612414228303122
 GameObject:
   m_ObjectHideFlags: 0

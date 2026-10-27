@@ -8,6 +8,10 @@ public class PlayerFire : MonoBehaviour
     [SerializeField] private float _fireRate = 0.25f;
     [SerializeField] private float _bulletSpeed = 10f;
 
+    [Header("Audio")]
+    [SerializeField] private AudioSource _audioSource;
+    [SerializeField] private AudioClip _shootClip;
+
     private bool _isFiring = false;
     private float _timeSinceLastFire = 0f;
 
@@ -36,6 +40,8 @@ public class PlayerFire : MonoBehaviour
                 var bullet = Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
                 var rb = bullet.GetComponent<Rigidbody>();
                 rb.linearVelocity = firePoint.up * _bulletSpeed;
+
+                _audioSource.PlayOneShot(_shootClip);
             }
         }
     }
