@@ -107,3 +107,8 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Third-party asset packs that must not be redistributed in this repository.
+# Keep them local only; see CREDITS.md.
+/Assets/SciFi_Space_Soldier/
+/Assets/SciFi_Space_Soldier.meta
