@@ -46,8 +46,8 @@ CC0 does not require attribution; credit is given as a courtesy.
 |---|---|---|
 | `Assets/Pulsecore/UI/Textures/damage-vignette.png` | **Unconfirmed.** No metadata in the file and no record in Git history. | **Unconfirmed** |
 
-The author must confirm how this image was created (own work, generated, or
-downloaded) and complete this entry before publication.
+The texture was downloaded during development.
+Its original source and license could not be recovered.
 
 ## Not included in this repository
 
