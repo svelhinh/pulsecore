@@ -12,6 +12,10 @@ not content or visual polish.
 
 ![Pulsecore gameplay](docs/media/gameplay.gif)
 
+**[Download the Windows prototype](https://github.com/svelhinh/pulsecore/releases/tag/v0.1.0-prototype)**
+
+**[Watch the gameplay video](https://github.com/svelhinh/pulsecore/releases/download/v0.1.0-prototype/pulsecore-gameplay.mp4)**
+
 ## Screenshots
 
 | Arena | Combat | Wave 3 |
